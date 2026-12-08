@@ -1,4 +1,4 @@
-from src.api import Position
+from src.api import Position, WorldAction, WorldActionType
 
 
 class Enemy:
@@ -13,6 +13,11 @@ class Enemy:
         self._position = position
         self._encounter_penalty = encounter_penalty
 
+    @classmethod
+    def from_definition(cls, definition):
+        """Build an Enemy from the EnemyDefinition inside a snapshot."""
+        return cls(definition.enemy_id, definition.position, definition.encounter_penalty)
+
     @property
     def enemy_id(self) -> str:
         return self._enemy_id
@@ -24,3 +29,7 @@ class Enemy:
     @property
     def encounter_penalty(self) -> int:
         return self._encounter_penalty
+
+    def engage_action(self) -> WorldAction:
+        """The action that fights this enemy (must be next to it)."""
+        return WorldAction(WorldActionType.ENGAGE, target_id=self._enemy_id)
